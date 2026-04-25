@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply m-0 p-0 text-white font-inter bg-slate-950 overflow-x-hidden min-h-screen relative selection:bg-purple-500/50;
+    background: radial-gradient(circle at 50% 0%, #1e0b3e 0%, #0b1a2e 50%, #050a14 100%);
+    background-attachment: fixed;
+  }
+  
+  h1, h2, h3, h4, h5, h6, .font-cinzel {
+    font-family: 'Cinzel', serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-black/20 backdrop-blur-md border border-white/5 shadow-lg relative overflow-hidden;
+  }
+  .glass-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-50 pointer-events-none;
+  }
+  .glass-gold-border {
+    @apply border-[#FFD700]/30 shadow-[0_0_15px_rgba(255,215,0,0.1)];
+  }
+  .button-gold {
+    @apply bg-gradient-to-r from-yellow-600 to-yellow-400 text-black font-cinzel font-bold px-6 py-3 rounded-md uppercase tracking-wider
+           transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(255,215,0,0.5)] border border-yellow-300;
+  }
+  .rpg-input {
+    @apply w-full bg-black/40 border border-white/20 rounded px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-[#FFD700] focus:shadow-[0_0_10px_rgba(255,215,0,0.4)] transition-all;
+  }
+  .quest-node {
+    @apply w-20 h-20 rounded-full flex items-center justify-center text-3xl z-10 transition-all duration-300 cursor-pointer;
+  }
+}
+
+@layer utilities {
+  .glow-text-gold {
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.7), 0 0 20px rgba(255, 215, 0, 0.5);
+  }
+  
+  .glow-text-purple {
+    text-shadow: 0 0 10px rgba(168, 85, 247, 0.7), 0 0 20px rgba(168, 85, 247, 0.5);
+  }
+  
+  .glow-box-purple {
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+  }
+
+  .glow-box-gold {
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+  }
+}
+
+/* Animations */
+@keyframes particle-drift {
+  0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.8; }
+  100% { transform: translateY(-100px) scale(1.2); opacity: 0; }
+}
+
+.particles-container {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  overflow: hidden; pointer-events: none; z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  background: #FFD700;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #FFD700;
+  animation: particle-drift infinite linear;
+}
+
+@keyframes title-pulse {
+  0%, 100% { text-shadow: 0 0 10px rgba(255,215,0,0.5), 0 0 20px rgba(255,215,0,0.3); }
+  50% { text-shadow: 0 0 20px rgba(255,215,0,1), 0 0 40px rgba(255,215,0,0.8); transform: scale(1.02); }
+}
+
+.animate-title-pulse {
+  animation: title-pulse 3s ease-in-out infinite;
+}
+
+@keyframes node-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.7); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(168, 85, 247, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(168, 85, 247, 0); }
+}
+
+.animate-node-pulse {
+  animation: node-pulse 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-effect {
+  background: linear-gradient(90deg, rgba(255,255,255,0.02) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.02) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+@keyframes spinner-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.arcane-spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid transparent;
+  border-top-color: #A855F7;
+  border-bottom-color: #FFD700;
+  border-radius: 50%;
+  animation: spinner-rotate 1.5s linear infinite;
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+}
+
+@keyframes slide-up-fade {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slide-up-fade 0.5s ease-out forwards;
+}
+
+@keyframes width-grow {
+  from { width: 0; }
+}
+
+.xp-bar-fill {
+  transition: width 0.8s ease-out;
+}
+
+@keyframes draw-check {
+  0% { stroke-dashoffset: 100; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.check-mark {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: draw-check 0.5s ease-out forwards;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Confetti */
+@keyframes confetti-fall {
+  0% { transform: translateY(-10px) rotate(0); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+.confetti {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 10px;
+  animation: confetti-fall 3s ease-in forwards;
+  z-index: 100;
+}
+
+/* Ripple effect on buttons */
+@keyframes ripple-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(4);
+    opacity: 0;
+  }
+}
+
+.ripple-effect {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(255, 215, 0, 0.4);
+  pointer-events: none;
+  animation: ripple-expand 0.6s ease-out forwards;
+  z-index: 999;
+}
+
+/* Screen transitions */
+@keyframes screen-out {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes screen-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.screen-fade-out {
+  animation: screen-out 0.3s ease-in forwards;
+}
+
+.screen-fade-in {
+  animation: screen-in 0.4s ease-out forwards;
+}
